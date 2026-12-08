@@ -7,13 +7,13 @@
     <!-- Header & Action Bar -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
-            <h4 class="fw-bold mb-1 text-white">
+            <h4 class="fw-bold mb-1 text-dark">
                 <i class="bi bi-box-seam me-2 text-warning"></i>รายการครุภัณฑ์ทั้งหมด
             </h4>
             <p class="text-muted small mb-0">จัดการข้อมูล เพิ่ม แก้ไข และตรวจสอบสถานะครุภัณฑ์ภายในระบบ</p>
         </div>
         <div class="d-flex gap-2">
-            <button class="btn btn-warning rounded-3 px-3 py-2 fw-semibold" onclick="openAddAssetModal()">
+            <button class="btn btn-warning rounded-3 px-3 py-2 fw-semibold shadow-sm" onclick="openAddAssetModal()">
                 <i class="bi bi-plus-lg me-1"></i> เพิ่มครุภัณฑ์
             </button>
         </div>
@@ -24,12 +24,12 @@
         <div class="row g-3 align-items-center">
             <div class="col-md-6 col-lg-5">
                 <div class="input-group">
-                    <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" id="searchInput" class="form-control bg-dark border-secondary text-white" placeholder="ค้นหา รหัส, ชื่อ, หมวดหมู่, แผนก..." onkeyup="filterAssets()">
+                    <span class="input-group-text bg-white border-secondary-subtle text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control bg-white border-secondary-subtle text-dark" placeholder="ค้นหา รหัส, ชื่อ, หมวดหมู่, แผนก, สถานที่..." onkeyup="filterAssets()">
                 </div>
             </div>
             <div class="col-md-4 col-lg-4">
-                <select id="statusFilter" class="form-select bg-dark border-secondary text-white" onchange="filterAssets()">
+                <select id="statusFilter" class="form-select bg-white border-secondary-subtle text-dark" onchange="filterAssets()">
                     <option value="">-- สถานะทั้งหมด --</option>
                     <option value="ใช้งานปกติ">ใช้งานปกติ / ใช้งานได้</option>
                     <option value="ส่งซ่อม">ส่งซ่อม</option>
@@ -45,9 +45,9 @@
     <!-- Table Container -->
     <div class="glass-card p-0 overflow-hidden">
         <div class="table-responsive">
-            <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+            <table class="table table-hover align-middle mb-0" style="background: transparent;">
                 <thead>
-                    <tr class="border-bottom border-secondary text-muted small text-uppercase">
+                    <tr class="border-bottom text-muted small text-uppercase bg-light">
                         <th class="text-center py-3" style="width: 70px;">รูปภาพ</th>
                         <th class="py-3">รหัสครุภัณฑ์</th>
                         <th class="py-3">ชื่อรายการ</th>
@@ -56,13 +56,12 @@
                         <th class="py-3">สถานที่</th>
                         <th class="text-center py-3">สถานะ</th>
                         <th class="text-end py-3">ราคา (บาท)</th>
-                        <th class="text-center py-3" style="width: 80px;">QR Code</th>
                         <th class="text-center py-3" style="width: 110px;">จัดการ</th>
                     </tr>
                 </thead>
                 <tbody id="assetsTableBody">
                     <tr>
-                        <td colspan="10" class="text-center py-5 text-muted">
+                        <td colspan="9" class="text-center py-5 text-muted">
                             <div class="spinner-border spinner-border-sm text-warning me-2" role="status"></div>
                             กำลังโหลดข้อมูล...
                         </td>
@@ -76,53 +75,53 @@
 <!-- Modal เพิ่มครุภัณฑ์ใหม่ -->
 <div class="modal fade" id="addAssetModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content text-white" style="background: var(--bg-card, #1e293b); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 20px;">
-            <div class="modal-header border-bottom border-secondary">
-                <h5 class="modal-title fw-bold text-warning"><i class="bi bi-plus-circle me-2"></i>เพิ่มรายการครุภัณฑ์ใหม่</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content bg-white text-dark border shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold text-dark"><i class="bi bi-plus-circle me-2 text-warning"></i>เพิ่มรายการครุภัณฑ์ใหม่</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="addAssetForm" onsubmit="submitAddAsset(event)">
                 <div class="modal-body p-4">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">รหัสครุภัณฑ์ *</label>
-                            <input type="text" name="asset_code" class="form-control bg-dark border-secondary text-white" placeholder="เช่น 0004" required>
+                            <label class="form-label text-secondary small fw-semibold">รหัสครุภัณฑ์ *</label>
+                            <input type="text" name="asset_code" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น 0004" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">ชื่อรายการ *</label>
-                            <input type="text" name="name" class="form-control bg-dark border-secondary text-white" placeholder="เช่น เครื่องคอมพิวเตอร์" required>
+                            <label class="form-label text-secondary small fw-semibold">ชื่อรายการ *</label>
+                            <input type="text" name="name" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น เครื่องคอมพิวเตอร์" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">หมวดหมู่</label>
-                            <input type="text" name="category" class="form-control bg-dark border-secondary text-white" placeholder="เช่น ไอที, ของใช้">
+                            <label class="form-label text-secondary small fw-semibold">หมวดหมู่</label>
+                            <input type="text" name="category" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น ไอที, ของใช้">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">แผนก / หน่วยงาน</label>
-                            <input type="text" name="department" class="form-control bg-dark border-secondary text-white" placeholder="เช่น คอมธุรกิจ, ช่างยนต์">
+                            <label class="form-label text-secondary small fw-semibold">แผนก / หน่วยงาน</label>
+                            <input type="text" name="department" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น คอมธุรกิจ, ช่างยนต์">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">สถานที่จัดเก็บ</label>
-                            <input type="text" name="location" class="form-control bg-dark border-secondary text-white" placeholder="เช่น ห้องปฏิบัติการ 1">
+                            <label class="form-label text-secondary small fw-semibold">สถานที่จัดเก็บ</label>
+                            <input type="text" name="location" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น ห้องปฏิบัติการ 1">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">สถานะ</label>
-                            <select name="status" class="form-select bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">สถานะ</label>
+                            <select name="status" class="form-select bg-light border-secondary-subtle text-dark">
                                 <option value="ใช้งานปกติ">ใช้งานปกติ / ใช้งานได้</option>
                                 <option value="ส่งซ่อม">ส่งซ่อม</option>
                                 <option value="ถูกเบิกออก">ถูกเบิกออก</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">ราคา (บาท)</label>
-                            <input type="number" step="0.01" name="price" class="form-control bg-dark border-secondary text-white" placeholder="0.00">
+                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท)</label>
+                            <input type="number" step="0.01" name="price" class="form-control bg-light border-secondary-subtle text-dark" placeholder="0.00">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">รูปภาพครุภัณฑ์</label>
-                            <input type="file" name="file" accept="image/*" class="form-control bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">รูปภาพครุภัณฑ์</label>
+                            <input type="file" name="file" accept="image/*" class="form-control bg-light border-secondary-subtle text-dark">
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-top border-secondary p-3">
+                <div class="modal-footer border-top p-3">
                     <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
                     <button type="submit" id="btnSaveAsset" class="btn btn-warning rounded-3 fw-semibold px-4">
                         <span id="saveSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status"></span>
@@ -137,50 +136,50 @@
 <!-- Modal แก้ไขครุภัณฑ์ -->
 <div class="modal fade" id="editAssetModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content text-white" style="background: var(--bg-card, #1e293b); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 20px;">
-            <div class="modal-header border-bottom border-secondary">
-                <h5 class="modal-title fw-bold text-info"><i class="bi bi-pencil-square me-2"></i>แก้ไขรายการครุภัณฑ์</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content bg-white text-dark border shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold text-dark"><i class="bi bi-pencil-square me-2 text-info"></i>แก้ไขรายการครุภัณฑ์</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="editAssetForm" onsubmit="submitEditAsset(event)">
                 <input type="hidden" id="edit_asset_id" name="id">
                 <div class="modal-body p-4">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">รหัสครุภัณฑ์ *</label>
-                            <input type="text" id="edit_asset_code" name="asset_code" class="form-control bg-dark border-secondary text-white" required readonly>
+                            <label class="form-label text-secondary small fw-semibold">รหัสครุภัณฑ์ *</label>
+                            <input type="text" id="edit_asset_code" name="asset_code" class="form-control bg-light border-secondary-subtle text-muted" required readonly>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">ชื่อรายการ *</label>
-                            <input type="text" id="edit_name" name="name" class="form-control bg-dark border-secondary text-white" required>
+                            <label class="form-label text-secondary small fw-semibold">ชื่อรายการ *</label>
+                            <input type="text" id="edit_name" name="name" class="form-control bg-light border-secondary-subtle text-dark" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">หมวดหมู่</label>
-                            <input type="text" id="edit_category" name="category" class="form-control bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">หมวดหมู่</label>
+                            <input type="text" id="edit_category" name="category" class="form-control bg-light border-secondary-subtle text-dark">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">แผนก / หน่วยงาน</label>
-                            <input type="text" id="edit_department" name="department" class="form-control bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">แผนก / หน่วยงาน</label>
+                            <input type="text" id="edit_department" name="department" class="form-control bg-light border-secondary-subtle text-dark">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">สถานที่จัดเก็บ</label>
-                            <input type="text" id="edit_location" name="location" class="form-control bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">สถานที่จัดเก็บ</label>
+                            <input type="text" id="edit_location" name="location" class="form-control bg-light border-secondary-subtle text-dark">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">สถานะ</label>
-                            <select id="edit_status" name="status" class="form-select bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">สถานะ</label>
+                            <select id="edit_status" name="status" class="form-select bg-light border-secondary-subtle text-dark">
                                 <option value="ใช้งานปกติ">ใช้งานปกติ / ใช้งานได้</option>
                                 <option value="ส่งซ่อม">ส่งซ่อม</option>
                                 <option value="ถูกเบิกออก">ถูกเบิกออก</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-muted small">ราคา (บาท)</label>
-                            <input type="number" step="0.01" id="edit_price" name="price" class="form-control bg-dark border-secondary text-white">
+                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท)</label>
+                            <input type="number" step="0.01" id="edit_price" name="price" class="form-control bg-light border-secondary-subtle text-dark">
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-top border-secondary p-3">
+                <div class="modal-footer border-top p-3">
                     <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
                     <button type="submit" id="btnUpdateAsset" class="btn btn-info rounded-3 fw-semibold px-4 text-white">
                         <span id="updateSpinner" class="spinner-border spinner-border-sm me-1 d-none" role="status"></span>
@@ -221,7 +220,7 @@
             if (tbody) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="10" class="text-center py-5 text-danger">
+                        <td colspan="9" class="text-center py-5 text-danger">
                             <i class="bi bi-exclamation-triangle-fill fs-3 d-block mb-2"></i>
                             เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูลครุภัณฑ์
                         </td>
@@ -242,7 +241,7 @@
         if (!data || data.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="10" class="text-center py-5 text-muted">
+                    <td colspan="9" class="text-center py-5 text-muted">
                         <i class="bi bi-inbox fs-3 d-block mb-2"></i>
                         ไม่พบรายการครุภัณฑ์ที่ตรงตามเงื่อนไข
                     </td>
@@ -255,34 +254,26 @@
         data.forEach(item => {
             let badgeClass = 'bg-secondary';
             const status = item.status || '-';
-            if (status.includes('ปกติ') || status.includes('ใช้งานได้')) badgeClass = 'bg-success bg-opacity-75';
+            if (status.includes('ปกติ') || status.includes('ใช้งานได้')) badgeClass = 'bg-success';
             else if (status.includes('ส่งซ่อม') || status.includes('แจ้งซ่อม')) badgeClass = 'bg-warning text-dark';
             else if (status.includes('เบิก') || status.includes('ชำรุด')) badgeClass = 'bg-danger';
 
             const imgSrc = item.image_path ? item.image_path : '/static/img/logo.png';
             const priceFormatted = item.price ? Number(item.price).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
-            const qrPath = item.qr_code_path ? item.qr_code_path : '#';
             const idVal = item.id || item.asset_code;
 
             html += `
                 <tr>
                     <td class="text-center">
-                        <img src="${imgSrc}" alt="${item.name || ''}" class="rounded-2 shadow-sm" style="width: 42px; height: 42px; object-fit: cover; background: rgba(255,255,255,0.05);" onerror="this.src='/static/img/logo.png'">
+                        <img src="${imgSrc}" alt="${item.name || ''}" class="rounded-2 border shadow-sm" style="width: 42px; height: 42px; object-fit: cover; background: #f8fafc;" onerror="this.src='/static/img/logo.png'">
                     </td>
                     <td class="fw-bold text-warning">${item.asset_code || '-'}</td>
-                    <td class="fw-semibold text-white">${item.name || '-'}</td>
-                    <td><span class="badge bg-dark border border-secondary text-light">${item.category || '-'}</span></td>
-                    <td>${item.department || '-'}</td>
-                    <td>${item.location || '-'}</td>
+                    <td class="fw-semibold text-dark">${item.name || '-'}</td>
+                    <td><span class="badge bg-light border text-dark fw-normal">${item.category || '-'}</span></td>
+                    <td class="text-secondary fw-medium">${item.department || '-'}</td>
+                    <td class="text-dark fw-medium">${item.location || '-'}</td>
                     <td class="text-center"><span class="badge ${badgeClass} px-2 py-1 rounded-pill">${status}</span></td>
-                    <td class="text-end fw-semibold text-white">${priceFormatted}</td>
-                    <td class="text-center">
-                        ${qrPath !== '#' ? `
-                            <a href="${qrPath}" target="_blank" class="btn btn-sm btn-outline-warning rounded-2" title="ดู QR Code">
-                                <i class="bi bi-qr-code"></i>
-                            </a>
-                        ` : '-'}
-                    </td>
+                    <td class="text-end fw-semibold text-dark">${priceFormatted}</td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm">
                             <button class="btn btn-outline-info rounded-2 me-1" onclick="openEditAssetModal('${idVal}')" title="แก้ไข">
