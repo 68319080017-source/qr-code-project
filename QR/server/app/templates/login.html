@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-bs-theme="dark">
+<html lang="th" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,63 +12,63 @@
 
     <style>
         :root {
-            --lux-bg: #050811;
-            --lux-card: rgba(13, 20, 36, 0.75);
-            --lux-border: rgba(255, 255, 255, 0.08);
-            --lux-gold: linear-gradient(135deg, #FFE082 0%, #C19A6B 100%);
-            --lux-gold-glow: rgba(193, 154, 107, 0.25);
+            --light-bg: #f4f6f9;
+            --light-card: #ffffff;
+            --light-border: #e2e8f0;
+            --primary-accent: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --primary-glow: rgba(37, 99, 235, 0.2);
         }
 
         body {
             font-family: 'Sarabun', 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--lux-bg) !important;
-            color: #f8fafc;
+            background-color: var(--light-bg) !important;
+            color: #1e293b;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(193, 154, 107, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
             overflow: hidden;
         }
 
         .login-card {
-            background: var(--lux-card) !important;
-            backdrop-filter: blur(30px);
-            border: 1px solid var(--lux-border) !important;
+            background: var(--light-card) !important;
+            border: 1px solid var(--light-border) !important;
             border-radius: 24px !important;
             padding: 2.5rem;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
             transition: all 0.3s ease;
         }
 
         .login-card:hover {
-            border-color: rgba(193, 154, 107, 0.3) !important;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px var(--lux-gold-glow);
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
         }
 
         .brand-logo-img {
             height: 60px;
             width: auto;
             object-fit: contain;
-            filter: drop-shadow(0px 4px 15px rgba(193, 154, 107, 0.3));
         }
 
         .form-control {
-            background-color: rgba(5, 8, 17, 0.7) !important;
-            border: 1px solid var(--lux-border) !important;
-            color: #ffffff !important;
+            background-color: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
             border-radius: 12px;
             padding: 0.75rem 1rem 0.75rem 2.8rem;
             font-size: 0.95rem;
+            transition: all 0.2s ease;
         }
 
         .form-control:focus {
-            border-color: #C19A6B !important;
-            box-shadow: 0 0 15px rgba(193, 154, 107, 0.25) !important;
+            background-color: #ffffff !important;
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
         }
 
         .input-group-text-custom {
@@ -77,53 +77,38 @@
             top: 50%;
             transform: translateY(-50%);
             z-index: 10;
-            color: #94a3b8;
+            color: #64748b;
         }
 
-        .btn-gold {
-            background: var(--lux-gold) !important;
-            color: #050811 !important;
+        .btn-primary-login {
+            background: var(--primary-accent) !important;
+            color: #ffffff !important;
             font-weight: 700;
             border: none;
             border-radius: 12px;
             padding: 0.8rem;
-            box-shadow: 0 8px 20px var(--lux-gold-glow);
+            box-shadow: 0 8px 20px var(--primary-glow);
             transition: all 0.25s ease;
         }
 
-        .btn-gold:hover {
+        .btn-primary-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(193, 154, 107, 0.4);
-            color: #000 !important;
-        }
-
-        .cursor-dot {
-            width: 8px; height: 8px; background-color: #FFE082;
-            position: fixed; top: 0; left: 0; border-radius: 50%;
-            pointer-events: none !important; z-index: 9999;
-        }
-        .cursor-outline {
-            width: 36px; height: 36px; border: 1px solid rgba(255, 224, 130, 0.4);
-            position: fixed; top: 0; left: 0; border-radius: 50%;
-            pointer-events: none !important; z-index: 9998;
-            transition: width 0.2s, height 0.2s, border-color 0.2s;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.3);
+            color: #ffffff !important;
         }
     </style>
 </head>
 <body>
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-outline" id="cursorOutline"></div>
-
     <div class="container d-flex justify-content-center px-3">
         <div class="login-card text-center">
             <div class="mb-4">
                 <img src="/static/img/logo.png" alt="Thai-Austrian Logo" class="brand-logo-img mb-3" onerror="this.style.display='none'">
-                <h4 class="fw-bold text-white mb-1">เข้าสู่ระบบผู้ดูแล</h4>
-                <p class="text-secondary style-small mb-0" style="font-size: 0.8rem; letter-spacing: 1px;">THAI-AUSTRIAN ASSET MANAGEMENT</p>
+                <h4 class="fw-bold text-dark mb-1">เข้าสู่ระบบผู้ดูแล</h4>
+                <p class="text-muted mb-0" style="font-size: 0.8rem; letter-spacing: 1px;">THAI-AUSTRIAN ASSET MANAGEMENT</p>
             </div>
 
             {% if error %}
-            <div class="alert alert-danger border-0 bg-danger bg-opacity-25 text-danger-emphasis py-2 px-3 mb-4 rounded-3 text-start" style="font-size: 0.85rem;">
+            <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger py-2 px-3 mb-4 rounded-3 text-start" style="font-size: 0.85rem;">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ error }}
             </div>
             {% endif %}
@@ -145,32 +130,4 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-gold w-100">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>เข้าสู่ระบบ
-                </button>
-            </form>
-
-            <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
-                <small class="text-secondary style-small" style="font-size: 0.75rem;">สงวนลิขสิทธิ์ © วิทยาลัยเทคนิคไทย-ออสเตรีย สัตหีบ</small>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const dot = document.getElementById('cursorDot');
-        const outline = document.getElementById('cursorOutline');
-        let mouseX = 0, mouseY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX; mouseY = e.clientY;
-        }, { passive: true });
-
-        function updateCursor() {
-            dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
-            outline.style.transform = `translate3d(${mouseX - 18}px, ${mouseY - 18}px, 0)`;
-            requestAnimationFrame(updateCursor);
-        }
-        requestAnimationFrame(updateCursor);
-    </script>
-</body>
-</html>
+                <button type="submit" class="btn
