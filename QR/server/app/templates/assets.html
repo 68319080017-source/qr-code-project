@@ -112,8 +112,11 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท)</label>
-                            <input type="number" step="0.01" name="price" class="form-control bg-light border-secondary-subtle text-dark" placeholder="0.00">
+                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท) <span class="text-muted fw-normal">(เว้นว่างหรือใส่ - ได้)</span></label>
+                            <div class="input-group">
+                                <input type="text" id="add_price" name="price" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น 1500 หรือ -">
+                                <button type="button" class="btn btn-outline-secondary text-xs" onclick="document.getElementById('add_price').value = '-'" title="ตั้งค่าเป็นไม่ทราบราคา">ไม่ทราบราคา (-)</button>
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label text-secondary small fw-semibold">รูปภาพครุภัณฑ์</label>
@@ -174,8 +177,11 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท)</label>
-                            <input type="number" step="0.01" id="edit_price" name="price" class="form-control bg-light border-secondary-subtle text-dark">
+                            <label class="form-label text-secondary small fw-semibold">ราคา (บาท) <span class="text-muted fw-normal">(เว้นว่างหรือใส่ - ได้)</span></label>
+                            <div class="input-group">
+                                <input type="text" id="edit_price" name="price" class="form-control bg-light border-secondary-subtle text-dark" placeholder="เช่น 1500 หรือ -">
+                                <button type="button" class="btn btn-outline-secondary text-xs" onclick="document.getElementById('edit_price').value = '-'" title="ตั้งค่าเป็นไม่ทราบราคา">ไม่ทราบราคา (-)</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -204,6 +210,16 @@
 
         fetchAssetsData();
     });
+
+    // แปลงค่าช่องราคา (รองรับ -, เว้นว่าง, อันโนน, ไม่ทราบราคา หรือตัวเลขที่มีลูกน้ำ)
+    function normalizePriceForApi(rawVal) {
+        if (!rawVal) return '0';
+        const cleaned = String(rawVal).replace(/,/g, '').trim();
+        if (cleaned === '' || cleaned === '-' || isNaN(Number(cleaned))) {
+            return '0';
+        }
+        return String(Number(cleaned));
+    }
 
     // ดึงข้อมูลรายการครุภัณฑ์จาก Backend API
     async function fetchAssetsData() {
@@ -259,7 +275,10 @@
             else if (status.includes('เบิก') || status.includes('ชำรุด')) badgeClass = 'bg-danger';
 
             const imgSrc = item.image_path ? item.image_path : '/static/img/logo.png';
-            const priceFormatted = item.price ? Number(item.price).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
+            const numericPrice = Number(item.price);
+            const priceDisplay = (!item.price || isNaN(numericPrice) || numericPrice <= 0)
+                ? '<span class="text-muted fw-normal">-</span>'
+                : numericPrice.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const idVal = item.id || item.asset_code;
 
             html += `
@@ -273,7 +292,7 @@
                     <td class="text-secondary fw-medium">${item.department || '-'}</td>
                     <td class="text-dark fw-medium">${item.location || '-'}</td>
                     <td class="text-center"><span class="badge ${badgeClass} px-2 py-1 rounded-pill">${status}</span></td>
-                    <td class="text-end fw-semibold text-dark">${priceFormatted}</td>
+                    <td class="text-end fw-semibold text-dark">${priceDisplay}</td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm">
                             <button class="btn btn-outline-info rounded-2 me-1" onclick="openEditAssetModal('${idVal}')" title="แก้ไข">
@@ -334,7 +353,7 @@
         document.getElementById('edit_department').value = item.department || '';
         document.getElementById('edit_location').value = item.location || '';
         document.getElementById('edit_status').value = item.status || 'ใช้งานปกติ';
-        document.getElementById('edit_price').value = item.price || 0;
+        document.getElementById('edit_price').value = (item.price && Number(item.price) > 0) ? item.price : '-';
 
         const el = document.getElementById('editAssetModal');
         if (el && typeof bootstrap !== 'undefined') {
@@ -350,6 +369,8 @@
         const id = document.getElementById('edit_asset_id').value;
         const form = document.getElementById('editAssetForm');
         const formData = new FormData(form);
+
+        formData.set('price', normalizePriceForApi(formData.get('price')));
 
         const btnUpdate = document.getElementById('btnUpdateAsset');
         const spinner = document.getElementById('updateSpinner');
@@ -408,8 +429,7 @@
         const form = document.getElementById('addAssetForm');
         const formData = new FormData(form);
 
-        const priceVal = formData.get('price');
-        if (!priceVal) formData.set('price', '0.00');
+        formData.set('price', normalizePriceForApi(formData.get('price')));
 
         const btnSave = document.getElementById('btnSaveAsset');
         const spinner = document.getElementById('saveSpinner');
