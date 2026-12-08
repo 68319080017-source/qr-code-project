@@ -2,44 +2,39 @@
 
 {% block content %}
 <style>
-  /* Layout การ์ดสติกเกอร์ขนาดคงที่ (Light Theme) */
-  .sticker-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
-    gap: 16px !important;
-    padding: 20px 0 !important;
+  /* Layout การ์ดสติกเกอร์เดี่ยวสำหรับติดหน้าห้องเก็บครุภัณฑ์ (Light Theme) */
+  .sticker-single-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 28px 0 !important;
   }
   .sticker-card {
     background-color: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 14px !important;
-    padding: 18px 16px !important;
+    border: 2px solid #2563eb !important;
+    border-radius: 16px !important;
+    padding: 28px 24px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
+    max-width: 280px !important;
     box-sizing: border-box !important;
     position: relative !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-  }
-  .sticker-card:hover {
-    border-color: #93c5fd !important;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08) !important;
-    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08) !important;
   }
   .qr-box {
     background-color: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
-    padding: 8px !important;
-    border-radius: 10px !important;
-    width: 130px !important;
-    height: 130px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    width: 170px !important;
+    height: 170px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 16px !important;
   }
   .qr-box img {
     width: 100% !important;
@@ -49,31 +44,27 @@
   }
   .asset-title {
     color: #0f172a !important;
-    font-size: 15px !important;
+    font-size: 18px !important;
     font-weight: 700 !important;
     margin: 4px 0 !important;
     text-align: center !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
   }
   .asset-code-badge {
     background-color: #eff6ff !important;
     color: #1d4ed8 !important;
-    font-family: monospace !important;
     font-size: 13px !important;
-    font-weight: bold !important;
-    padding: 3px 10px !important;
+    font-weight: 700 !important;
+    padding: 4px 12px !important;
     border-radius: 6px !important;
     border: 1px solid #bfdbfe !important;
-    margin: 4px 0 !important;
+    margin: 6px 0 !important;
   }
   .asset-dept {
     color: #64748b !important;
-    font-size: 12px !important;
+    font-size: 12.5px !important;
     font-weight: 500 !important;
-    margin: 2px 0 0 0 !important;
+    margin: 4px 0 0 0 !important;
+    text-align: center !important;
   }
   .print-btn {
     background-color: #2563eb !important;
@@ -94,9 +85,9 @@
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    #printArea { position: absolute; left: 0; top: 24px; width: 100%; }
     .no-print { display: none !important; }
-    .sticker-card { background: white !important; border: 1px solid #000 !important; box-shadow: none !important; }
+    .sticker-card { background: white !important; border: 2px solid #000 !important; box-shadow: none !important; margin: 0 auto !important; }
     .asset-title, .asset-dept, .asset-code-badge { color: black !important; background: transparent !important; border-color: #000 !important; }
   }
 </style>
@@ -105,72 +96,40 @@
     <!-- Head Bar -->
     <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
         <div>
-            <h2 style="color: #0f172a; font-size: 22px; font-weight: 700; margin: 0;">พิมพ์ QR Code ครุภัณฑ์</h2>
-            <p style="color: #64748b; font-size: 13.5px; margin-top: 4px; margin-bottom: 0;">เลือกสติกเกอร์ QR Code สำหรับพิมพ์ติดอุปกรณ์</p>
+            <h2 style="color: #0f172a; font-size: 22px; font-weight: 700; margin: 0;">พิมพ์ QR Code ตรวจสอบรายการครุภัณฑ์</h2>
+            <p style="color: #64748b; font-size: 13.5px; margin-top: 4px; margin-bottom: 0;">สั่งพิมพ์สติกเกอร์ QR Code หลักสำหรับติดหน้าห้องเก็บครุภัณฑ์</p>
         </div>
         <button onclick="window.print()" class="print-btn">🖨️ สั่งพิมพ์สติกเกอร์</button>
     </div>
 
-    <!-- Grid Container -->
+    <!-- Single QR Container -->
     <div id="printArea">
-        <div id="qrContainer" class="sticker-grid">
+        <div id="qrContainer" class="sticker-single-wrapper">
             <!-- JS Render -->
         </div>
     </div>
 </div>
 
 <script>
-    const API_URL = '/api/v1/assets';
-    
-    // 🟢 ใช้ window.location.origin เพื่อดึง Domain ปัจจุบันอัตโนมัติ (รองรับ Render และ Localhost)
     const CURRENT_HOST = window.location.origin;
 
-    async function loadQRCodes() {
-        try {
-            const response = await fetch(API_URL);
-            if (!response.ok) throw new Error('API Error');
-            const assets = await response.json();
-            
-            const container = document.getElementById('qrContainer');
-            container.innerHTML = '';
+    function renderSingleRoomQR() {
+        const container = document.getElementById('qrContainer');
+        const scanUrl = `${CURRENT_HOST}/scan/ALL`; const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(scanUrl)}`;
 
-            if (!assets || assets.length === 0) {
-                container.innerHTML = '<div style="color: #64748b; grid-column: 1/-1; text-align: center; padding: 32px 0;">ไม่พบข้อมูลครุภัณฑ์</div>';
-                return;
-            }
+        container.innerHTML = `
+            <div class="sticker-card">
+                <div class="qr-box">
+                    <img src="${qrImgSrc}" alt="QR ตรวจสอบรายการครุภัณฑ์">
+                </div>
 
-            assets.forEach(asset => {
-                const code = asset.asset_code || '0000';
-                const name = asset.asset_name || asset.name || 'ไม่ระบุชื่อ';
-                const dept = asset.department || 'ไม่ระบุแผนก';
-
-                // 🟢 สร้างลิงก์สแกนตาม Domain ปัจจุบันของเซิร์ฟเวอร์
-                const scanTargetUrl = `${CURRENT_HOST}/scan/${code}`;
-                
-                // 🟢 สั่งสร้าง QR Code ภาพ
-                const qrImgSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(scanTargetUrl)}`;
-
-                const cardHtml = `
-                    <div class="sticker-card">
-                        <input type="checkbox" checked class="no-print form-check-input" style="position: absolute; top: 12px; left: 12px; cursor: pointer;">
-                        
-                        <div class="qr-box">
-                            <img src="${qrImgSrc}" alt="QR ${code}">
-                        </div>
-
-                        <div class="asset-title" title="${name}">${name}</div>
-                        <div class="asset-code-badge">${code}</div>
-                        <div class="asset-dept">${dept}</div>
-                    </div>
-                `;
-                container.innerHTML += cardHtml;
-            });
-        } catch (error) {
-            console.error('Error:', error);
-            document.getElementById('qrContainer').innerHTML = '<div style="color: #dc2626; grid-column: 1/-1; text-align: center; padding: 32px 0;">เกิดข้อผิดพลาดในการโหลดข้อมูล</div>';
-        }
+                <div class="asset-title">ตรวจสอบรายการครุภัณฑ์</div>
+                <div class="asset-code-badge">ติดหน้าห้องเก็บครุภัณฑ์</div>
+                <div class="asset-dept">สแกนเพื่อค้นหาและดูข้อมูลครุภัณฑ์ทั้งหมด</div>
+            </div>
+        `;
     }
 
-    document.addEventListener('DOMContentLoaded', loadQRCodes);
+    document.addEventListener('DOMContentLoaded', renderSingleRoomQR);
 </script>
 {% endblock %}
