@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบตรวจสอบครุภัณฑ์ - {{ asset.asset_code if asset else 'รายการทั้งหมด' }}</title>
+    <title>รายการครุภัณฑ์ทั้งหมด - ระบบตรวจสอบครุภัณฑ์</title>
     <!-- CDN Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,109 +13,10 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
 
-    {% if asset %}
     <!-- =====================================================================
-         โหมดที่ 1: สแกน QR Code ประจำชิ้น (แสดงรายละเอียดชิ้นนั้น + ปุ่มดูทั้งหมด)
+         หน้าหลักเมื่อสแกน QR Code: แสดงรายการครุภัณฑ์ทั้งหมด + ค้นหา (Read-Only)
          ===================================================================== -->
-    <div id="singleAssetView" class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl p-6 relative overflow-hidden">
-        
-        <!-- ส่วนแสดงรูปภาพครุภัณฑ์ -->
-        <div class="w-full h-52 bg-slate-50 border border-slate-200 rounded-xl overflow-hidden mb-5 flex items-center justify-center relative">
-            {% if asset.image_path %}
-                <img src="{{ asset.image_path }}" alt="{{ asset.asset_name }}" class="w-full h-full object-cover">
-            {% else %}
-                <div class="text-center text-slate-400">
-                    <svg class="w-12 h-12 mx-auto mb-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
-                    <span class="text-xs">ไม่มีรูปภาพครุภัณฑ์</span>
-                </div>
-            {% endif %}
-        </div>
-
-        <!-- Header Section -->
-        <div class="text-center mb-6">
-            <h1 class="text-xl font-bold text-slate-900 tracking-wide">ข้อมูลครุภัณฑ์</h1>
-            <p class="text-xs text-slate-500 mt-1">รายละเอียดและตำแหน่งจัดเก็บอุปกรณ์</p>
-        </div>
-
-        <!-- Asset Details Card -->
-        <div class="space-y-3">
-            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
-                <span class="text-xs text-slate-500 block mb-1">รหัสครุภัณฑ์</span>
-                <span class="text-xl font-bold font-mono text-blue-600 tracking-wider">
-                    {{ asset.asset_code }}
-                </span>
-            </div>
-
-            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
-                <span class="text-xs text-slate-500 block mb-1">ชื่อรายการ</span>
-                <span class="text-base font-semibold text-slate-900">
-                    {{ asset.asset_name if asset.asset_name else (asset.name if asset.name else 'ไม่ระบุชื่อ') }}
-                </span>
-            </div>
-
-            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
-                <span class="text-xs text-slate-500 block mb-1">หน่วยงาน / แผนก</span>
-                <span class="text-sm font-medium text-slate-700">
-                    {{ asset.department if asset.department else 'ไม่ระบุแผนก' }}
-                </span>
-            </div>
-
-            <!-- สถานที่ / ตำแหน่งจัดเก็บ -->
-            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
-                <span class="text-xs text-slate-500 block mb-1">สถานที่ / ตำแหน่งจัดเก็บ</span>
-                <span class="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    {{ asset.location if asset.location else 'ไม่ระบุสถานที่' }}
-                </span>
-            </div>
-
-            <!-- ป้ายสถานะ -->
-            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl flex items-center justify-between">
-                <span class="text-xs text-slate-500">สถานะปัจจุบัน</span>
-                
-                {% set st = asset.status if asset.status else 'ใช้งานปกติ' %}
-                
-                {% if 'ปกติ' in st or 'ใช้งาน' in st %}
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">
-                        {{ st }}
-                    </span>
-                {% elif 'ส่งซ่อม' in st %}
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200">
-                        {{ st }}
-                    </span>
-                {% else %}
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">
-                        {{ st }}
-                    </span>
-                {% endif %}
-            </div>
-        </div>
-
-        <!-- ปุ่มสลับไปดูรายการครุภัณฑ์ทั้งหมด -->
-        <button onclick="switchToAllAssets()" class="w-full mt-5 py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 active:scale-95">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-            ดูรายการครุภัณฑ์ทั้งหมดในระบบ
-        </button>
-
-        <!-- Footer -->
-        <div class="mt-6 pt-4 border-t border-slate-200 text-center">
-            <p class="text-[11px] text-slate-400">ระบบบริหารจัดการครุภัณฑ์ • Asset Management</p>
-        </div>
-    </div>
-    {% endif %}
-
-    <!-- =====================================================================
-         โหมดที่ 2: สแกน QR ประจำห้องเก็บครุภัณฑ์ (/scan/ALL) หรือกดดูทั้งหมด
-         (แสดงครุภัณฑ์ทั้งหมด + ค้นหา + กรองสถานที่ แบบ Read-Only ไม่มีแก้ไข/เบิก/ซ่อม)
-         ===================================================================== -->
-    <div id="allAssetsView" class="w-full max-w-3xl {% if asset %}hidden{% endif %} my-2">
+    <div id="allAssetsView" class="w-full max-w-3xl my-2">
         <div class="bg-white border border-slate-200 rounded-2xl shadow-xl p-5 sm:p-6">
             
             <!-- Header -->
@@ -125,7 +26,7 @@
                         โหมดตรวจสอบรายการ (ดูอย่างเดียว)
                     </span>
                     <h1 class="text-xl font-bold text-slate-900">รายการครุภัณฑ์ทั้งหมด</h1>
-                    <p class="text-xs text-slate-500 mt-0.5">ค้นหาชื่ออุปกรณ์ รหัสครุภัณฑ์ แผนก หรือสถานที่จัดเก็บ</p>
+                    <p class="text-xs text-slate-500 mt-0.5">กดที่รายการเพื่อดูรายละเอียด หรือพิมพ์ค้นหาอุปกรณ์</p>
                 </div>
                 <div class="text-right">
                     <span id="totalBadge" class="inline-block bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200">
@@ -150,7 +51,7 @@
                 </div>
             </div>
 
-            <!-- รายการการ์ดครุภัณฑ์ -->
+            <!-- รายการการ์ดครุภัณฑ์ (กดคลิกเพื่อดูรายละเอียดชิ้นนั้นๆ ได้) -->
             <div id="assetListContainer" class="mt-5 space-y-3">
                 <div class="text-center text-slate-400 py-10 text-sm">กำลังโหลดข้อมูลครุภัณฑ์...</div>
             </div>
@@ -159,6 +60,72 @@
             <div class="mt-6 pt-4 border-t border-slate-200 text-center">
                 <p class="text-[11px] text-slate-400">ระบบบริหารจัดการครุภัณฑ์ • วิทยาลัยเทคนิคไทย-ออสเตรีย</p>
             </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         หน้ารายละเอียดรายชิ้น: เปิดเมื่อกดเลือกจากรายการทั้งหมด
+         ===================================================================== -->
+    <div id="singleAssetView" class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl p-6 relative overflow-hidden hidden my-2">
+        
+        <!-- ส่วนแสดงรูปภาพครุภัณฑ์ -->
+        <div id="detailImageContainer" class="w-full h-52 bg-slate-50 border border-slate-200 rounded-xl overflow-hidden mb-5 flex items-center justify-center relative">
+            <!-- JS Render -->
+        </div>
+
+        <!-- Header Section -->
+        <div class="text-center mb-6">
+            <h1 class="text-xl font-bold text-slate-900 tracking-wide">ข้อมูลครุภัณฑ์</h1>
+            <p class="text-xs text-slate-500 mt-1">รายละเอียดและตำแหน่งจัดเก็บอุปกรณ์</p>
+        </div>
+
+        <!-- Asset Details Card -->
+        <div class="space-y-3">
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
+                <span class="text-xs text-slate-500 block mb-1">รหัสครุภัณฑ์</span>
+                <span id="detailCode" class="text-xl font-bold font-mono text-blue-600 tracking-wider">-</span>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
+                <span class="text-xs text-slate-500 block mb-1">ชื่อรายการ</span>
+                <span id="detailName" class="text-base font-semibold text-slate-900">-</span>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
+                <span class="text-xs text-slate-500 block mb-1">หน่วยงาน / แผนก</span>
+                <span id="detailDept" class="text-sm font-medium text-slate-700">-</span>
+            </div>
+
+            <!-- สถานที่ / ตำแหน่งจัดเก็บ -->
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl">
+                <span class="text-xs text-slate-500 block mb-1">สถานที่ / ตำแหน่งจัดเก็บ</span>
+                <span class="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span id="detailLocation">-</span>
+                </span>
+            </div>
+
+            <!-- ป้ายสถานะ -->
+            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-500">สถานะปัจจุบัน</span>
+                <span id="detailStatusBadge"></span>
+            </div>
+        </div>
+
+        <!-- ปุ่มย้อนกลับไปหน้ารายการครุภัณฑ์ทั้งหมด -->
+        <button onclick="backToAllAssets()" class="w-full mt-5 py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            กลับไปหน้ารายการครุภัณฑ์ทั้งหมด
+        </button>
+
+        <!-- Footer -->
+        <div class="mt-6 pt-4 border-t border-slate-200 text-center">
+            <p class="text-[11px] text-slate-400">ระบบบริหารจัดการครุภัณฑ์ • Asset Management</p>
         </div>
     </div>
 
@@ -175,14 +142,39 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function switchToAllAssets() {
-            const singleEl = document.getElementById('singleAssetView');
-            const allEl = document.getElementById('allAssetsView');
-            if (singleEl) singleEl.classList.add('hidden');
-            if (allEl) allEl.classList.remove('hidden');
-            if (allAssetsData.length === 0) {
-                loadAllAssets();
+        function openSingleAssetDetail(index) {
+            const item = allAssetsData[index];
+            if (!item) return;
+
+            const imgContainer = document.getElementById('detailImageContainer');
+            if (item.image_path) {
+                imgContainer.innerHTML = `<img src="${escapeHtml(item.image_path)}" alt="${escapeHtml(item.asset_name || item.name || '')}" class="w-full h-full object-cover">`;
+            } else {
+                imgContainer.innerHTML = `
+                    <div class="text-center text-slate-400">
+                        <svg class="w-12 h-12 mx-auto mb-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-xs">ไม่มีรูปภาพครุภัณฑ์</span>
+                    </div>
+                `;
             }
+
+            document.getElementById('detailCode').innerText = item.asset_code || '-';
+            document.getElementById('detailName').innerText = item.asset_name || item.name || 'ไม่ระบุชื่อ';
+            document.getElementById('detailDept').innerText = item.department || 'ไม่ระบุแผนก';
+            document.getElementById('detailLocation').innerText = item.location || 'ไม่ระบุสถานที่';
+            document.getElementById('detailStatusBadge').innerHTML = getStatusBadgeHtml(item.status);
+
+            document.getElementById('allAssetsView').classList.add('hidden');
+            document.getElementById('singleAssetView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToAllAssets() {
+            document.getElementById('singleAssetView').classList.add('hidden');
+            document.getElementById('allAssetsView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function loadAllAssets() {
@@ -258,6 +250,7 @@
             }
 
             container.innerHTML = list.map(item => {
+                const originalIndex = allAssetsData.indexOf(item);
                 const code = item.asset_code || '-';
                 const name = item.asset_name || item.name || 'ไม่ระบุชื่อ';
                 const dept = item.department || 'ไม่ระบุแผนก';
@@ -273,7 +266,7 @@
                        </div>`;
 
                 return `
-                    <div class="bg-slate-50 hover:bg-blue-50/40 border border-slate-200/90 rounded-xl p-3.5 flex items-center gap-3.5 transition-all">
+                    <div onclick="openSingleAssetDetail(${originalIndex})" role="button" tabindex="0" class="bg-slate-50 hover:bg-blue-50/70 active:scale-[0.99] border border-slate-200/90 hover:border-blue-300 rounded-xl p-3.5 flex items-center gap-3.5 transition-all cursor-pointer">
                         ${imgHtml}
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2 mb-1">
@@ -297,17 +290,16 @@
                                 <span>แผนก: ${escapeHtml(dept)}</span>
                             </div>
                         </div>
+                        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
                     </div>
                 `;
             }).join('');
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // หากเข้ามาผ่าน QR ประจำห้อง (/scan/ALL) ที่ไม่มี asset เฉพาะเจาะจง ให้โหลดรายการทั้งหมดทันที
-            const allEl = document.getElementById('allAssetsView');
-            if (allEl && !allEl.classList.contains('hidden')) {
-                loadAllAssets();
-            }
+            loadAllAssets();
         });
     </script>
 </body>
