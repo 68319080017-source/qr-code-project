@@ -311,4 +311,62 @@
                     </div>
                 `;
             }).join('');
-        } catch (err
+        } catch (err) {
+            console.error('Recent Assets Error:', err);
+            container.innerHTML = `<div class="text-center text-secondary small py-4">ไม่พบข้อมูลประวัติรายการ หรือยังไม่มีการทำรายการ</div>`;
+        }
+    }
+
+    function getBadgeColor(action) {
+        if (action === 'withdraw') return 'info';
+        if (action === 'repair') return 'warning';
+        if (action === 'add') return 'success';
+        if (action === 'delete') return 'danger';
+        return 'primary';
+    }
+
+    function getIcon(action) {
+        if (action === 'withdraw') return 'bi-box-arrow-right';
+        if (action === 'repair') return 'bi-wrench';
+        if (action === 'add') return 'bi-plus-lg';
+        if (action === 'delete') return 'bi-trash';
+        return 'bi-clock';
+    }
+
+    function renderChart(data) {
+        const chartEl = document.getElementById('statusChart');
+        if (!chartEl || typeof Chart === 'undefined') return;
+
+        const ctx = chartEl.getContext('2d');
+        if (myChart) myChart.destroy();
+
+        myChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['ใช้งานปกติ', 'ถูกเบิกออก', 'ส่งซ่อม', 'ชำรุด/จำหน่าย'],
+                datasets: [{
+                    data: [data.normal || 0, data.withdrawn || 0, data.maintenance || 0, data.retired || 0],
+                    backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#ef4444'],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#334155',
+                            padding: 16,
+                            font: { size: 13 }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    }
+</script>
+{% endblock %}
