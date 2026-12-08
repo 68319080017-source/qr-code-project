@@ -18,3 +18,4 @@ pydantic-settings
 email-validator
 requests
 cloudinary
+psycopg[binary]
