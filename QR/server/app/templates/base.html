@@ -259,17 +259,6 @@
             transform: translateY(-3px);
         }
 
-        .badge-pending {
-            background: #D90429 !important;
-            box-shadow: 0 0 12px rgba(217, 4, 41, 0.8);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
@@ -291,14 +280,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
         .modal-header, .modal-footer { border-color: var(--border-color) !important; }
-
-        /* Quest Dropdown Styling */
-        .quest-dropdown-menu {
-            background: var(--bg-card) !important;
-            backdrop-filter: blur(25px);
-            border: 1px solid #f59e0b !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
 
         #reader button {
             background-color: #C19A6B !important;
@@ -366,41 +347,6 @@
         </div>
     </div>
 
-    <!-- ⚡ MODAL ป๊อปอัปแจ้งเควสสไตล์ RPG / OPEN-WORLD -->
-    <div class="modal fade" id="questModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content text-white rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #0d1424 100%); border: 2px solid #f59e0b; box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);">
-                <div class="p-3 text-center border-bottom border-warning border-opacity-25" style="background: rgba(245, 158, 11, 0.15);">
-                    <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill mb-1" style="font-size: 10px; letter-spacing: 1px;">⚡ NEW QUEST DETECTED!</span>
-                    <h5 class="fw-bold text-warning mb-0"><i class="fa-solid fa-scroll me-2"></i>ภารกิจแจ้งซ่อมใหม่</h5>
-                </div>
-                <div class="modal-body p-4 space-y-3" style="font-size: 14px;">
-                    <div class="d-flex justify-content-between align-items-center bg-dark bg-opacity-60 p-3 rounded-3 border border-secondary mb-3">
-                        <div>
-                            <span class="text-secondary d-block" style="font-size: 11px;">รหัสครุภัณฑ์ Target:</span>
-                            <span class="fw-bold text-warning fs-5" id="questAssetCode">AST-0000</span>
-                        </div>
-                        <div id="questUrgencyBadge"></div>
-                    </div>
-                    <div class="bg-dark bg-opacity-40 p-3 rounded-3 border border-secondary mb-3">
-                        <p class="mb-1 text-secondary" style="font-size: 11px;"><i class="fa-solid fa-bullseye me-1 text-danger"></i>เป้าหมายภารกิจ (อาการชำรุด):</p>
-                        <p class="fw-bold text-white mb-0" id="questDescription">-</p>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center text-secondary px-1" style="font-size: 12px;">
-                        <span><i class="fa-solid fa-user me-1 text-info"></i>ผู้แจ้ง: <strong class="text-white" id="questReporter">-</strong></span>
-                        <span><i class="fa-solid fa-clock me-1 text-warning"></i>เวลา: <span id="questTime" class="text-white">-</span></span>
-                    </div>
-                </div>
-                <div class="p-3 bg-dark bg-opacity-80 d-flex justify-content-end gap-2 border-top border-secondary">
-                    <button type="button" class="btn btn-sm btn-outline-secondary px-3 rounded-pill" data-bs-dismiss="modal">ไว้ทีหลัง</button>
-                    <button type="button" id="btnAcceptQuest" onclick="acceptCurrentQuest()" class="btn btn-warning btn-sm fw-bold px-4 rounded-pill shadow">
-                        ⚔️ รับเควส (Accept Quest)
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar -->
@@ -435,17 +381,6 @@
                 <div class="text-uppercase sidebar-section-label fw-bold mb-2 px-2" style="font-size: 0.65rem; letter-spacing: 1.5px;">MANAGEMENT</div>
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a href="/requisitions" class="nav-link {% if request.url.path == '/requisitions' %}active{% endif %}">
-                            <i class="bi bi-box-arrow-right me-2"></i> เบิกอุปกรณ์ / ของใช้
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/maintenance" class="nav-link d-flex justify-content-between align-items-center {% if request.url.path == '/maintenance' %}active{% endif %}">
-                            <span><i class="bi bi-wrench-adjustable me-2"></i> แจ้งซ่อม / บำรุง</span>
-                            <span id="pendingBadge" class="badge rounded-pill badge-pending d-none">0</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
                         <a href="/users" class="nav-link {% if request.url.path == '/users' %}active{% endif %}">
                             <i class="bi bi-person-gear me-2"></i> สิทธิ์ผู้ใช้งาน
                         </a>
@@ -471,27 +406,6 @@
                 <div class="d-flex justify-content-end align-items-center mb-4 pb-3 border-bottom" style="border-color: var(--topbar-border) !important;">
                     
                     <div class="d-flex align-items-center gap-2">
-
-                        <!-- ⚔️ ปุ่มเควส / ภารกิจ (RPG QUEST NOTIFICATION WIDGET) -->
-                        <div class="position-relative">
-                            <button id="questBtn" onclick="toggleQuestDropdown()" class="btn btn-outline-warning rounded-pill px-3 py-1.5 style-small d-flex align-items-center gap-2 shadow-sm" style="font-size: 0.85rem;">
-                                <i class="fa-solid fa-scroll text-warning"></i>
-                                <span class="fw-bold">เควส/ภารกิจ</span>
-                                <span id="questBadge" class="badge rounded-pill bg-danger border border-light ms-1" style="display: none; font-size: 10px;">0</span>
-                            </button>
-
-                            <!-- Dropdown รายการเควสรอดำเนินการ -->
-                            <div id="questDropdown" class="dropdown-menu dropdown-menu-end p-3 rounded-4 quest-dropdown-menu text-white" style="display: none; width: 330px; right: 0; top: 45px; z-index: 1050; position: absolute;">
-                                <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom border-secondary">
-                                    <span class="fw-bold text-warning" style="font-size: 14px;"><i class="fa-solid fa-crosshairs me-1"></i> เควสแจ้งซ่อมใหม่</span>
-                                    <span class="badge bg-warning text-dark" id="questCountHeader">0 เควส</span>
-                                </div>
-                                <div id="questList" class="space-y-2 overflow-auto" style="max-height: 260px;">
-                                    <p class="text-muted text-center py-3 mb-0" style="font-size: 12px;">ไม่มีเควสใหม่ในขณะนี้</p>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-- ปุ่มสแกน QR -->
                         <button class="btn btn-outline-warning rounded-pill px-3 py-1.5 style-small d-flex align-items-center gap-2" onclick="openQRScanner()" style="font-size: 0.85rem;">
                             <i class="bi bi-qr-code-scan"></i> สแกน QR
@@ -538,10 +452,7 @@
     <script src="https://unpkg.com/html5-qrcode"></script>
 
     <script>
-        let previousQuestCount = -1;
-        let activeQuestId = null;
         let html5QrcodeScanner = null;
-        let isFetchingQuests = false;
 
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof AOS !== 'undefined') AOS.init();
@@ -558,221 +469,7 @@
                     clearQRScanner();
                 });
             }
-
-            // ⚡ เช็กเควสใหม่แบบเรียลไทม์ทุก 3 วินาที (แจ้งปึ้บเด้งปั้บ ดีเลย์น้อยที่สุด)
-            checkPendingQuests();
-            setInterval(checkPendingQuests, 3000);
         });
-
-        // --- REAL-TIME QUEST ENGINE ---
-        async function checkPendingQuests() {
-            if (isFetchingQuests) return;
-            isFetchingQuests = true;
-
-            try {
-                const statusParam = encodeURIComponent('เควสใหม่');
-                const response = await fetch(`/api/v1/maintenance/?status=${statusParam}`);
-                if (!response.ok) return;
-                
-                const quests = await response.json();
-                const count = Array.isArray(quests) ? quests.length : 0;
-
-                const questBadge = document.getElementById('questBadge');
-                const pendingBadge = document.getElementById('pendingBadge');
-                const questCountHeader = document.getElementById('questCountHeader');
-
-                if (questBadge) {
-                    questBadge.textContent = count;
-                    questBadge.style.display = count > 0 ? 'inline-block' : 'none';
-                }
-                if (pendingBadge) {
-                    pendingBadge.textContent = count;
-                    if (count > 0) {
-                        pendingBadge.classList.remove('d-none');
-                    } else {
-                        pendingBadge.classList.add('d-none');
-                    }
-                }
-                if (questCountHeader) {
-                    questCountHeader.textContent = `${count} เควส`;
-                }
-
-                // 🔔 ถ้ามีเควสใหม่เข้ามา -> ส่งเสียง Chime สไตล์ RPG + เด้ง Modal ทันที
-                if (previousQuestCount !== -1 && count > previousQuestCount) {
-                    playQuestNotificationSound();
-                    if (quests.length > 0) {
-                        showQuestModal(quests[0]);
-                    }
-                }
-                previousQuestCount = count;
-
-                const questList = document.getElementById('questList');
-                if (questList) {
-                    if (count === 0) {
-                        questList.innerHTML = '<p class="text-muted text-center py-3 mb-0" style="font-size: 12px;">ไม่มีเควสใหม่ในขณะนี้</p>';
-                    } else {
-                        let html = '';
-                        quests.forEach(q => {
-                            html += `
-                                <div class="p-2 border-bottom border-secondary rounded hover-bg-dark text-start mb-2" style="font-size: 12px; background: rgba(255,255,255,0.05); cursor: pointer;" onclick="showQuestModalById(${q.id})">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="fw-bold text-warning">📌 ID: #${q.asset_id || q.id}</span>
-                                        <span class="badge bg-danger" style="font-size: 9px;">${q.urgency || 'Normal'}</span>
-                                    </div>
-                                    <div class="text-white text-truncate mb-1">${q.issue_description || 'ไม่มีรายละเอียด'}</div>
-                                    <div class="text-muted" style="font-size: 10px;"><i class="fa-solid fa-user me-1"></i>${q.reporter_name || 'ประชาชนทั่วไป'}</div>
-                                </div>
-                            `;
-                        });
-                        questList.innerHTML = html;
-                    }
-                }
-            } catch (err) {
-                console.error("Error checking pending quests:", err);
-            } finally {
-                isFetchingQuests = false;
-            }
-        }
-
-        function toggleQuestDropdown() {
-            const dd = document.getElementById('questDropdown');
-            if (dd) {
-                dd.style.display = (dd.style.display === 'none' || !dd.style.display) ? 'block' : 'none';
-            }
-        }
-
-        function showQuestModal(quest) {
-            if (!quest) return;
-            
-            activeQuestId = quest.id;
-
-            const assetCodeEl = document.getElementById('questAssetCode');
-            if (assetCodeEl) {
-                assetCodeEl.textContent = quest.asset_code || `AST-${quest.asset_id || quest.id}`;
-            }
-
-            const descEl = document.getElementById('questDescription');
-            if (descEl) {
-                descEl.textContent = quest.issue_description || 'ไม่มีรายละเอียด';
-            }
-
-            const reporterEl = document.getElementById('questReporter');
-            if (reporterEl) {
-                reporterEl.textContent = quest.reporter_name || 'ประชาชนทั่วไป';
-            }
-
-            const timeEl = document.getElementById('questTime');
-            if (timeEl) {
-                timeEl.textContent = quest.created_at ? new Date(quest.created_at).toLocaleTimeString('th-TH') : '-';
-            }
-
-            const urgencyBadge = document.getElementById('questUrgencyBadge');
-            if (urgencyBadge) {
-                urgencyBadge.innerHTML = `<span class="badge bg-danger px-3 py-1">${quest.urgency || 'Normal'}</span>`;
-            }
-
-            const modalEl = document.getElementById('questModal');
-            if (modalEl) {
-                const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-                modalInstance.show();
-            }
-        }
-
-        async function showQuestModalById(questId) {
-            try {
-                const statusParam = encodeURIComponent('เควสใหม่');
-                const res = await fetch(`/api/v1/maintenance/?status=${statusParam}`);
-                if (!res.ok) return;
-                const quests = await res.json();
-                const quest = quests.find(q => q.id === questId);
-                if (quest) {
-                    showQuestModal(quest);
-                }
-            } catch (err) {
-                console.error("Error fetching quest details:", err);
-            }
-        }
-
-        // ⚔️ ฟังก์ชันกดรับเควส -> วาร์ปเด้งกลับหน้า /maintenance ทันที
-        async function acceptCurrentQuest() {
-            if (!activeQuestId) {
-                alert("ไม่สามารถรับเควสได้: ไม่พบ ID ของเควส");
-                return;
-            }
-
-            const btnAccept = document.getElementById('btnAcceptQuest');
-            if (btnAccept) {
-                btnAccept.disabled = true;
-                btnAccept.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> กำลังรับเควส...';
-            }
-
-            try {
-                const res = await fetch(`/api/v1/maintenance/${activeQuestId}`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ status: 'กำลังดำเนินการ' })
-                });
-
-                if (res.ok) {
-                    const modalEl = document.getElementById('questModal');
-                    const modalInstance = bootstrap.Modal.getInstance(modalEl);
-                    if (modalInstance) modalInstance.hide();
-
-                    // 🚀 วาร์ปไปที่หน้าเมนูหลัก 'แจ้งซ่อม / บำรุง' ทันที!
-                    window.location.href = '/maintenance';
-                } else {
-                    const errData = await res.json().catch(() => ({}));
-                    console.error("[Accept Quest Error]:", errData);
-                    alert("ไม่สามารถรับเควสได้: " + (errData.detail || "เกิดข้อผิดพลาดจากเซิร์ฟเวอร์"));
-                }
-            } catch (err) {
-                console.error("[Accept Quest Fetch Error]:", err);
-                alert("ไม่สามารถรับเควสได้: เชื่อมต่อเซิร์ฟเวอร์ล้มเหลว");
-            } finally {
-                if (btnAccept) {
-                    btnAccept.disabled = false;
-                    btnAccept.innerHTML = '⚔️ รับเควส (Accept Quest)';
-                }
-            }
-        }
-
-        // 🔊 ระบบสร้างเสียงแจ้งเตือนเควสสไตล์ RPG (2-Tone High Chime)
-        function playQuestNotificationSound() {
-            if (localStorage.getItem('sound_fx_enabled') === 'false') return;
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-
-                const now = ctx.currentTime;
-                
-                // เสียงที่ 1 (High Tone 1)
-                const osc1 = ctx.createOscillator();
-                const gain1 = ctx.createGain();
-                osc1.type = 'sine';
-                osc1.frequency.setValueAtTime(523.25, now); // C5
-                gain1.gain.setValueAtTime(0.3, now);
-                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-                osc1.connect(gain1);
-                gain1.connect(ctx.destination);
-                osc1.start(now);
-                osc1.stop(now + 0.2);
-
-                // เสียงที่ 2 (High Tone 2)
-                const osc2 = ctx.createOscillator();
-                const gain2 = ctx.createGain();
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(880, now + 0.15); // A5
-                gain2.gain.setValueAtTime(0.4, now + 0.15);
-                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-                osc2.connect(gain2);
-                gain2.connect(ctx.destination);
-                osc2.start(now + 0.15);
-                osc2.stop(now + 0.55);
-            } catch (e) {
-                console.log("Audio play prevented:", e);
-            }
-        }
 
         function toggleSound() {
             const current = localStorage.getItem('sound_fx_enabled') || 'true';
