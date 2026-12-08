@@ -4,32 +4,23 @@
 
 {% block content %}
 <style>
-    /* Custom Styling match with Glassmorphism Theme */
+    /* Clean Light Theme Dashboard Styling */
     .dashboard-card {
-        background: rgba(28, 37, 65, 0.6);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
         border-radius: 16px;
-        color: #f8fafc;
+        color: #0f172a !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         transition: all 0.25s ease-in-out;
     }
-    
-    .quick-action-btn {
-        background-color: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
-        color: #cbd5e1;
-        padding: 12px 16px;
-        transition: all 0.2s ease;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
+
+    .dashboard-card:hover {
+        border-color: #cbd5e1 !important;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
     }
-    .quick-action-btn:hover {
-        background-color: rgba(29, 78, 216, 0.2);
-        border-color: rgba(29, 78, 216, 0.5);
-        color: #ffffff;
-        transform: translateX(4px);
+
+    .card-title-text {
+        color: #0f172a !important;
     }
 
     /* Icon Box */
@@ -44,8 +35,14 @@
     }
 
     /* Timeline Custom Style */
+    .timeline-container {
+        max-height: 290px;
+        overflow-y: auto;
+        padding-right: 6px;
+    }
+
     .timeline-item {
-        border-left: 2px solid rgba(255, 255, 255, 0.1);
+        border-left: 2px solid #cbd5e1;
         padding-left: 18px;
         position: relative;
         padding-bottom: 16px;
@@ -65,34 +62,7 @@
         align-items: center;
         justify-content: center;
         font-size: 10px;
-    }
-
-    /* Light Theme Specific Adjustments */
-    [data-bs-theme="light"] body {
-        background-color: #f1f5f9 !important;
-        color: #0f172a !important;
-    }
-    [data-bs-theme="light"] .dashboard-card {
-        background: #ffffff !important;
-        border-color: #e2e8f0 !important;
-        color: #0f172a !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-    [data-bs-theme="light"] .card-title-text {
-        color: #0f172a !important;
-    }
-    [data-bs-theme="light"] .quick-action-btn {
-        background-color: #f8fafc;
-        border-color: #e2e8f0;
-        color: #334155;
-    }
-    [data-bs-theme="light"] .quick-action-btn:hover {
-        background-color: #e0e7ff !important;
-        border-color: #818cf8 !important;
-        color: #1e1b4b !important;
-    }
-    [data-bs-theme="light"] .timeline-item {
-        border-left-color: #cbd5e1;
+        color: #ffffff !important;
     }
 </style>
 
@@ -103,7 +73,7 @@
     </div>
     
     <div class="d-flex align-items-center gap-2">
-        <a href="/assets" class="btn btn-danger px-3 rounded-pill shadow-sm fw-bold" style="background: linear-gradient(135deg, var(--ta-red, #ef4444), var(--ta-blue, #3b82f6)); border: none;">
+        <a href="/assets" class="btn btn-primary px-3 rounded-pill shadow-sm fw-bold">
             <i class="bi bi-plus-lg me-2"></i>เพิ่มครุภัณฑ์ใหม่
         </a>
     </div>
@@ -118,7 +88,7 @@
                     <span class="text-secondary small fw-medium">ครุภัณฑ์ทั้งหมด</span>
                     <h2 class="fw-bold card-title-text mb-0 mt-1" id="statTotal">0</h2>
                 </div>
-                <div class="icon-box bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
                     <i class="bi bi-boxes"></i>
                 </div>
             </div>
@@ -131,7 +101,7 @@
                     <span class="text-secondary small fw-medium">พร้อมใช้งานปกติ</span>
                     <h2 class="fw-bold text-success mb-0 mt-1" id="statNormal">0</h2>
                 </div>
-                <div class="icon-box bg-success bg-opacity-25 text-success border border-success border-opacity-25">
+                <div class="icon-box bg-success bg-opacity-10 text-success border border-success border-opacity-25">
                     <i class="bi bi-check-circle-fill"></i>
                 </div>
             </div>
@@ -144,7 +114,7 @@
                     <span class="text-secondary small fw-medium">ถูกเบิกออก</span>
                     <h2 class="fw-bold text-info mb-0 mt-1" id="statWithdrawn">0</h2>
                 </div>
-                <div class="icon-box bg-info bg-opacity-25 text-info border border-info border-opacity-25">
+                <div class="icon-box bg-info bg-opacity-10 text-info border border-info border-opacity-25">
                     <i class="bi bi-box-arrow-right"></i>
                 </div>
             </div>
@@ -157,7 +127,7 @@
                     <span class="text-secondary small fw-medium">กำลังส่งซ่อม</span>
                     <h2 class="fw-bold text-warning mb-0 mt-1" id="statMaintenance">0</h2>
                 </div>
-                <div class="icon-box bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25">
+                <div class="icon-box bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">
                     <i class="bi bi-wrench-adjustable-circle-fill"></i>
                 </div>
             </div>
@@ -170,7 +140,7 @@
                     <span class="text-secondary small fw-medium">ชำรุด / จำหน่าย</span>
                     <h2 class="fw-bold text-danger mb-0 mt-1" id="statRetired">0</h2>
                 </div>
-                <div class="icon-box bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">
+                <div class="icon-box bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">
                     <i class="bi bi-trash3-fill"></i>
                 </div>
             </div>
@@ -178,65 +148,27 @@
     </div>
 </div>
 
-<!-- Chart & Quick Actions -->
+<!-- Chart & Recent Activity (แทนที่เมนูด่วน) -->
 <div class="row g-4 mb-4">
-    <div class="col-lg-7">
+    <div class="col-lg-6">
         <div class="dashboard-card p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0 card-title-text"><i class="bi bi-pie-chart-fill me-2 text-info"></i>สัดส่วนสถานะครุภัณฑ์</h6>
+                <h6 class="fw-bold mb-0 card-title-text"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>สัดส่วนสถานะครุภัณฑ์</h6>
             </div>
-            <div class="d-flex justify-content-center align-items-center py-2" style="min-height: 250px;">
-                <canvas id="statusChart" style="max-height: 250px;"></canvas>
+            <div class="d-flex justify-content-center align-items-center py-2" style="min-height: 260px;">
+                <canvas id="statusChart" style="max-height: 260px;"></canvas>
             </div>
         </div>
     </div>
     
-    <div class="col-lg-5">
+    <div class="col-lg-6">
         <div class="dashboard-card p-4 h-100">
-            <h6 class="fw-bold mb-3 card-title-text"><i class="bi bi-lightning-charge-fill me-2 text-warning"></i>เมนูดำเนินการด่วน</h6>
-            <div class="d-grid gap-3">
-                <a href="/requisitions" class="quick-action-btn">
-                    <div class="icon-box bg-info bg-opacity-25 text-info me-3 border border-info border-opacity-25" style="width:40px; height:40px;">
-                        <i class="bi bi-box-arrow-right fs-6"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold card-title-text">ระบบเบิกอุปกรณ์</div>
-                        <div class="small text-secondary">บันทึกเบิกของใช้ สายแลน แรม ฯลฯ</div>
-                    </div>
-                </a>
-                <a href="/assets" class="quick-action-btn">
-                    <div class="icon-box bg-primary bg-opacity-25 text-primary me-3 border border-primary border-opacity-25" style="width:40px; height:40px;">
-                        <i class="bi bi-box-seam fs-6"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold card-title-text">จัดการครุภัณฑ์</div>
-                        <div class="small text-secondary">เพิ่ม แก้ไข หรือลบข้อมูลครุภัณฑ์</div>
-                    </div>
-                </a>
-                <a href="/maintenance" class="quick-action-btn">
-                    <div class="icon-box bg-warning bg-opacity-25 text-warning me-3 border border-warning border-opacity-25" style="width:40px; height:40px;">
-                        <i class="bi bi-wrench-adjustable fs-6"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold card-title-text">ระบบแจ้งซ่อมบำรุง</div>
-                        <div class="small text-secondary">บันทึกประวัติการซ่อมและส่งซ่อม</div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Audit Log Timeline -->
-<div class="row">
-    <div class="col-12">
-        <div class="dashboard-card p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="fw-bold mb-0 card-title-text"><i class="bi bi-clock-history me-2 text-warning"></i>ประวัติการทำรายการล่าสุด (Audit Log)</h6>
-                <span class="badge bg-primary rounded-pill px-3 py-2">Real-time</span>
+                <h6 class="fw-bold mb-0 card-title-text"><i class="bi bi-clock-history me-2 text-primary"></i>ประวัติการทำรายการล่าสุด (Audit Log)</h6>
+                <span class="badge bg-primary rounded-pill px-3 py-1">Real-time</span>
             </div>
-            <div class="timeline-container mt-3" id="auditLogContainer">
-                <div class="text-center text-secondary py-3">กำลังโหลดประวัติ...</div>
+            <div class="timeline-container mt-3 ps-2" id="auditLogContainer">
+                <div class="text-center text-secondary py-4">กำลังโหลดประวัติการทำรายการ...</div>
             </div>
         </div>
     </div>
@@ -258,12 +190,46 @@
             .replace(/'/g, '&#039;');
     }
 
+    function formatThaiDateTime(dateInput) {
+        if (!dateInput) return 'ไม่ระบุเวลา';
+        const d = new Date(dateInput);
+        if (isNaN(d.getTime())) return String(dateInput);
+
+        const now = new Date();
+        const diffMs = now - d;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMins / 60);
+        const diffDays = Math.floor(diffHours / 24);
+
+        let relativeText = '';
+        if (diffMins < 1) {
+            relativeText = 'เมื่อสักครู่นี้';
+        } else if (diffMins < 60) {
+            relativeText = `${diffMins} นาทีที่แล้ว`;
+        } else if (diffHours < 24) {
+            const remMins = diffMins % 60;
+            relativeText = remMins > 0 ? `${diffHours} ชม. ${remMins} นาทีที่แล้ว` : `${diffHours} ชั่วโมงที่แล้ว`;
+        } else {
+            relativeText = `${diffDays} วันที่แล้ว`;
+        }
+
+        const dateStr = d.toLocaleDateString('th-TH', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
+        const timeStr = d.toLocaleTimeString('th-TH', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        return `${dateStr} เวลา ${timeStr} น. (${relativeText})`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.setAttribute('data-bs-theme', 'light');
         loadDashboard();
         loadAuditLogs();
-        
-        const savedTheme = localStorage.getItem('themePref') || 'dark';
-        applyTheme(savedTheme);
     });
 
     async function loadDashboard() {
@@ -292,93 +258,57 @@
         const container = document.getElementById('auditLogContainer');
         try {
             const res = await fetch('/api/v1/assets/audit-logs');
-            if (!res.ok) throw new Error('Failed to fetch audit logs');
-            
-            const logs = await res.json();
+            if (res.ok) {
+                const logs = await res.json();
+                if (logs && logs.length > 0) {
+                    container.innerHTML = logs.map(log => `
+                        <div class="timeline-item">
+                            <div class="timeline-badge bg-${getBadgeColor(log.action)}">
+                                <i class="bi ${getIcon(log.action)}"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div class="fw-bold card-title-text small">${escapeHtml(log.description || '')}</div>
+                                <small class="text-primary fw-semibold text-nowrap" style="font-size: 0.72rem;">${escapeHtml(formatThaiDateTime(log.timestamp || log.created_at))}</small>
+                            </div>
+                            <small class="text-secondary d-block mt-1">โดย: ${escapeHtml(log.user || 'Admin')}</small>
+                        </div>
+                    `).join('');
+                    return;
+                }
+            }
+        } catch (err) {
+            console.warn('Audit logs endpoint fallback to recent assets:', err);
+        }
 
-            if (!logs || logs.length === 0) {
-                container.innerHTML = `<div class="text-secondary small py-2">ยังไม่มีรายการบันทึกประวัติ</div>`;
+        // กรณียังไม่มีประวัติใน audit-logs ให้ดึงรายการครุภัณฑ์ที่เพิ่มเข้ามาล่าสุดมาแสดงแทน
+        try {
+            const assetRes = await fetch('/api/v1/assets');
+            if (!assetRes.ok) throw new Error('Failed to fetch assets');
+            const assets = await assetRes.json();
+
+            if (!assets || assets.length === 0) {
+                container.innerHTML = `<div class="text-center text-secondary small py-4">ยังไม่มีรายการครุภัณฑ์หรือประวัติการทำรายการ</div>`;
                 return;
             }
 
-            container.innerHTML = logs.map(log => `
-                <div class="timeline-item">
-                    <div class="timeline-badge bg-${getBadgeColor(log.action)} text-dark">
-                        <i class="bi ${getIcon(log.action)}"></i>
+            const recentAssets = [...assets].reverse().slice(0, 8);
+            container.innerHTML = recentAssets.map(item => {
+                const name = item.name || item.asset_name || 'ครุภัณฑ์';
+                const code = item.asset_code || item.code || '';
+                const timeRaw = item.created_at || item.updated_at || item.purchase_date || '';
+                return `
+                    <div class="timeline-item">
+                        <div class="timeline-badge bg-success">
+                            <i class="bi bi-plus-lg"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="fw-bold card-title-text small">
+                                เพิ่มครุภัณฑ์: ${escapeHtml(name)} ${code ? `<span class="text-muted fw-normal">(${escapeHtml(code)})</span>` : ''}
+                            </div>
+                            <small class="text-primary fw-semibold text-nowrap" style="font-size: 0.72rem;">${escapeHtml(formatThaiDateTime(timeRaw))}</small>
+                        </div>
+                        <small class="text-secondary d-block mt-1">สถานะ: ${escapeHtml(item.status || 'ใช้งานปกติ')} • สถานที่: ${escapeHtml(item.location || '-')}</small>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="fw-bold card-title-text small">${escapeHtml(log.description || '')}</div>
-                        <small class="text-secondary" style="font-size: 0.75rem;">${escapeHtml(log.timestamp || '')}</small>
-                    </div>
-                    <small class="text-secondary d-block mt-1">โดย: ${escapeHtml(log.user || 'Admin')}</small>
-                </div>
-            `).join('');
-        } catch (err) {
-            console.error('Audit Log Error:', err);
-            container.innerHTML = `<div class="text-secondary small py-2">ไม่พบข้อมูลประวัติรายการ หรือยังไม่มีการทำรายการ</div>`;
-        }
-    }
-
-    function getBadgeColor(action) {
-        if (action === 'withdraw') return 'info';
-        if (action === 'repair') return 'warning';
-        if (action === 'add') return 'success';
-        return 'secondary';
-    }
-
-    function getIcon(action) {
-        if (action === 'withdraw') return 'bi-box-arrow-right';
-        if (action === 'repair') return 'bi-wrench';
-        if (action === 'add') return 'bi-plus-lg';
-        return 'bi-info-circle';
-    }
-
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-bs-theme', theme);
-        
-        if (myChart && myChart.options) {
-            myChart.options.plugins.legend.labels.color = theme === 'light' ? '#334155' : '#cbd5e1';
-            myChart.update();
-        }
-    }
-
-    function renderChart(data) {
-        const chartEl = document.getElementById('statusChart');
-        if (!chartEl || typeof Chart === 'undefined') return;
-
-        const ctx = chartEl.getContext('2d');
-        if (myChart) myChart.destroy();
-
-        const currentTheme = document.documentElement.getAttribute('data-bs-theme') || 'dark';
-        const labelColor = currentTheme === 'light' ? '#334155' : '#cbd5e1';
-
-        myChart = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: ['ใช้งานปกติ', 'ถูกเบิกออก', 'ส่งซ่อม', 'ชำรุด/จำหน่าย'],
-                datasets: [{
-                    data: [data.normal || 0, data.withdrawn || 0, data.maintenance || 0, data.retired || 0],
-                    backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#ef4444'],
-                    borderWidth: 0,
-                    hoverOffset: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            color: labelColor,
-                            padding: 16,
-                            font: { size: 13 }
-                        }
-                    }
-                },
-                cutout: '70%'
-            }
-        });
-    }
-</script>
-{% endblock %}
+                `;
+            }).join('');
+        } catch (err
